@@ -17,7 +17,8 @@ public class Player : MonoBehaviour
     [SerializeField] private Vector2 accelForce;
     [SerializeField] private Vector2 mousePos;
     [SerializeField] private Vector2 startingScreenPos;
-
+    //makes an angle from the line between the mouse and the center of the screen
+    //turns the player to face that angle
     private void PlayerRotateTowardsMouse()
     {
         mousePos = mouseAction.ReadValue<Vector2>();
@@ -27,18 +28,18 @@ public class Player : MonoBehaviour
         float angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(new Vector3(0,0,angle));
     }
-
+    //makes a bullet object. Bullets handle their movement on their own
     private void Shoot()
     {
         Instantiate(Resources.Load("Bullet"), transform.position, transform.rotation);
     }
-
+    //Basic movement tied to speed value only
     private void Move()
     {
         moveVector = new Vector3(moveVal.x,moveVal.y,0);
         transform.position += moveVector.normalized * speed * Time.deltaTime;
     }
-
+    //Potential movement function with forces but im too dumb to get it
     private void PhysicsMove()
     {
         playerRigidbody.AddForce(accelForce, ForceMode2D.Force);
@@ -50,6 +51,7 @@ public class Player : MonoBehaviour
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Sets InputActions and gets gameobjects & components
     void Start()
     {   
         moveAction = InputSystem.actions.FindAction("Move");
@@ -59,6 +61,7 @@ public class Player : MonoBehaviour
     }
 
     // Update is called once per frame
+    // handles updating values and calls non physics related functions
     void Update()
     {
         moveVal = moveAction.ReadValue<Vector2>();
@@ -72,7 +75,8 @@ public class Player : MonoBehaviour
             Shoot();
         }
     }
-
+    //once per frame.
+    // handles physics related stuff
     void FixedUpdate()
     {
         
