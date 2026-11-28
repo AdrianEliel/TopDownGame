@@ -316,7 +316,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -552,8 +552,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   mainCamera: {fileID: 519420031}
-  speed: 20
+  speed: 7
   moveVal: {x: 0, y: 0}
+  moveVector: {x: 0, y: 0, z: 0}
   accelForce: {x: 0, y: 0}
   mousePos: {x: 0, y: 0}
   startingScreenPos: {x: 0, y: 0}
