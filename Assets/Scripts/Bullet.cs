@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed;
+    [SerializeField] private float damage;
     private Vector2 startingPos;
     //returns true if bullet is too far awat from where it was created
     bool TooFar()
@@ -30,6 +32,19 @@ public class Bullet : MonoBehaviour
         {
             Destroy(gameObject);
         } 
+    }
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.tag == "Enemy")
+        {
+            Console.WriteLine("raa");
+            collision.gameObject.GetComponent<Enemy>().TakeDamage(getDamage());
+            Destroy(gameObject);
+        }
+    }
+    public float getDamage()
+    {
+        return damage;
     }
 
 }

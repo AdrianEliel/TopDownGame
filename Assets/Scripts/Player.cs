@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,13 +11,15 @@ public class Player : MonoBehaviour
     private InputAction mouseAction;
     private InputAction shootAction;
     [SerializeField] Camera mainCamera;
-
     [SerializeField] private float speed;
     [SerializeField] private Vector2 moveVal;
     [SerializeField] private Vector3 moveVector;
     [SerializeField] private Vector2 accelForce;
     [SerializeField] private Vector2 mousePos;
     [SerializeField] private Vector2 startingScreenPos;
+
+    [SerializeField] private float health;
+    [SerializeField] private float bodyDamage;
     //makes an angle from the line between the mouse and the center of the screen
     //turns the player to face that angle
     private void PlayerRotateTowardsMouse()
@@ -80,5 +83,20 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         
+    }
+    IEnumerator damage(Collision2D collision)
+    {
+        yield return new WaitForSeconds(Time.deltaTime*5);
+        Enemy enemyCS = collision.gameObject.GetComponent<Enemy>();
+        enemyCS.TakeDamage(bodyDamage);
+        
+
+    }
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Enemy")
+        {
+            StartCoroutine(damage(collision));
+        }
     }
 }
